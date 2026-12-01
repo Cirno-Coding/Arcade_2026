@@ -2,31 +2,38 @@ import arcade
 
 SCREEN_WIDTH = 900
 SCREEN_HEIGHT = 600
-SCREEN_TITLE = "Perspective"
+SCREEN_TITLE = "Flying squares"
 
 
 class MyGame(arcade.Window):
-    def __init__(self, width, height, title, width_rect, height_rect, color_rect: tuple[int, int, int]):
+    def __init__(self, width, height, title, side, color):
         super().__init__(width, height, title)
-        arcade.set_background_color(arcade.color.BLACK)
-        self.width_rect = width_rect
-        self.height_rect = height_rect
-        self.color_rect = color_rect
+        self.side = side
+        self.color = color
+
+    def setup(self):
+        # Список списков координат квадратов для рисования
+        self.points = [[self.width // 2 - self.side // 2, 0], [self.width // 2 - self.side // 2, 0]]
 
     def on_draw(self):
+        """Этот метод отвечает за отрисовку содержимого окна"""
         self.clear()
-        for i in range(3, -1, -1):
+        for x, y in self.points:
             arcade.draw_lbwh_rectangle_filled(
-                self.width // 2 - (self.width_rect - i * 40) // 2,
-                20 + i * 60,
-                self.width_rect - i * 40,
-                self.height_rect - i * 40,
-                (self.color_rect[0] - i * 20, self.color_rect[1] - i * 20, self.color_rect[2]),
+                x, y, self.side, self.side, arcade.types.Color.from_hex_string(self.color)
             )
 
+    def on_update(self, delta_time):
+        """Этот метод отвечает за обновление логики игры (анимации, взаимодействия и т. д.)"""
+        self.points[0][0] -= 2
+        self.points[0][1] += 2
+        self.points[1][0] += 2
+        self.points[1][1] += 2
 
-def setup_game(width=900, height=600, title="Perspective", width_rect=500, height_rect=300, color_rect=(192, 255, 0)):
-    game = MyGame(width, height, title, width_rect, height_rect, color_rect)
+
+def setup_game(width=900, height=600, title="Flying squares", side=100, color="#ff40ff"):
+    game = MyGame(width, height, title, side, color)
+    game.setup()
     return game
 
 
