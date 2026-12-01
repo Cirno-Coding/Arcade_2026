@@ -1,39 +1,53 @@
 import arcade
 
-SCREEN_WIDTH = 900
+SCREEN_WIDTH = 800
 SCREEN_HEIGHT = 600
-SCREEN_TITLE = "Flying squares"
+SCREEN_TITLE = "Boms"
 
 
 class MyGame(arcade.Window):
-    def __init__(self, width, height, title, side, color):
+    def __init__(self, width, height, title, start_radius):
         super().__init__(width, height, title)
-        arcade.set_background_color(arcade.color.BLACK)
-        self.side = side
-        self.color = color
+        arcade.set_background_color(arcade.color.ASH_GREY)
+        self.start_radius = start_radius
 
     def setup(self):
-        # Список списков координат квадратов для рисования
-        self.points = [[self.width // 2 - self.side // 2, 0], [self.width // 2 - self.side // 2, 0]]
+        # Список текущих значений радиусов кругов
+        self.circle_radius = [self.start_radius, 0, -self.start_radius]
+        # Список текущих значений цвета кругов
+        self.colors = [arcade.color.WHITE, arcade.color.BLACK]
+        # Скорость изменения радиусов
+        self.circle_change = 1
 
     def on_draw(self):
-        """Этот метод отвечает за отрисовку содержимого окна"""
         self.clear()
-        for x, y in self.points:
-            arcade.draw_lbwh_rectangle_filled(
-                x, y, self.side, self.side, arcade.types.Color.from_hex_string(self.color)
-            )
+        for i in range(len(self.circle_radius) - 2):
+            if self.circle_radius[i] > 0:
+                arcade.draw_circle_filled(
+                    self.width // 2, self.height // 2, self.circle_radius[i], self.colors[i % len(self.colors)]
+                )
+            if self.circle_radius[i + 1] > 0:
+                arcade.draw_circle_filled(
+                    self.width // 2,
+                    self.height // 2,
+                    self.circle_radius[i + 1],
+                    self.colors[(i + 1) % len(self.colors)],
+                )
 
     def on_update(self, delta_time):
-        """Этот метод отвечает за обновление логики игры (анимации, взаимодействия и т. д.)"""
-        self.points[0][0] -= 2
-        self.points[0][1] += 2
-        self.points[1][0] += 2
-        self.points[1][1] += 2
+        temp = []
+        t = self.circle_radius[-1]
+        if self.circle_radius[0] in self.circle_radius[1:]:
+            temp = self.circle_radius[1:].index(self.circle_radius[0])
+        for i in range(len(self.circle_radius)):
+            self.circle_radius[i] += self.circle_change
+        self.circle_radius += [t - self.start_radius]
+        if temp:
+            self.circle_radius = self.circle_radius[temp:]
 
 
-def setup_game(width=900, height=600, title="Flying squares", side=100, color="#ff40ff"):
-    game = MyGame(width, height, title, side, color)
+def setup_game(width=800, height=600, title="Boms", start_radius=50):
+    game = MyGame(width, height, title, start_radius)
     game.setup()
     return game
 
