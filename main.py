@@ -23,6 +23,16 @@ class MyGame(arcade.Window):
         arcade.draw_circle_filled(
             self.width // 2 + self.radius // 2, self.height // 2 + self.radius // 2, 15, arcade.color.BLACK
         )
+        arcade.draw_arc_outline(
+            self.width // 2,
+            self.height // 2,
+            self.radius * 3 // 2,
+            self.radius * 3 // 2,
+            arcade.color.BLACK,
+            180,
+            360,
+            self.radius // 20,
+        )
 
 
 def setup_game(width=900, height=600, title="Smile Silence", radius=200):
