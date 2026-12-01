@@ -1,24 +1,32 @@
 import arcade
 
-SCREEN_WIDTH = 800
+SCREEN_WIDTH = 900
 SCREEN_HEIGHT = 600
-SCREEN_TITLE = "Cross"
+SCREEN_TITLE = "Smile Silence"
 
 
 class MyGame(arcade.Window):
-    def __init__(self, width, height, title):
+    def __init__(self, width, height, title, radius):
         super().__init__(width, height, title)
-        arcade.set_background_color(arcade.color.BLACK)
+        arcade.set_background_color(arcade.color.WHITE)
+        self.radius = radius
 
     def on_draw(self):
         """Этот метод отвечает за отрисовку содержимого окна"""
         self.clear()
-        arcade.draw_line(0, 0, self.width, self.height, arcade.color.WHITE, 4)
-        arcade.draw_line(self.width, 0, 0, self.height, arcade.color.WHITE, 4)
+        # Жёлтый круг
+        arcade.draw_circle_filled(self.width // 2, self.height // 2, self.radius, (255, 192, 0))
+        # Чёрные глаза
+        arcade.draw_circle_filled(
+            self.width // 2 - self.radius // 2, self.height // 2 + self.radius // 2, 15, arcade.color.BLACK
+        )
+        arcade.draw_circle_filled(
+            self.width // 2 + self.radius // 2, self.height // 2 + self.radius // 2, 15, arcade.color.BLACK
+        )
 
 
-def setup_game(width=800, height=600, title="Cross"):
-    game = MyGame(width, height, title)
+def setup_game(width=900, height=600, title="Smile Silence", radius=200):
+    game = MyGame(width, height, title, radius)
     return game
 
 
